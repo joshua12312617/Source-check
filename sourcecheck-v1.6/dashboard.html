@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>SourceCheck — Research Workspace</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="visual-polish.css" />
+  <link rel="stylesheet" href="visual-refresh.css" />
+</head>
+<body class="dashboard-page">
+<main class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span>S</span><i></i></div>
+      <div class="brand-copy"><h1>SourceCheck</h1><p>Full research workspace · Search, organize, and review evidence</p></div>
+    </div>
+    <div class="header-actions">
+      <button id="openWorkspace" class="iconbtn workspace-btn" title="Open the larger research workspace in a tab" aria-label="Open full research workspace">Open workspace <span aria-hidden="true">↗</span></button>
+      <button id="openTour" class="iconbtn help-btn" title="Take the quick tour" aria-label="Take the quick tour"> <span aria-hidden="true">?</span><span class="help-label">Tour</span></button>
+      <button id="toggleTheme" class="iconbtn theme-btn" title="Toggle light/dark theme" aria-label="Toggle light/dark theme"><span aria-hidden="true">◐</span></button>
+      <button id="openOptions" class="iconbtn settings-btn" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main sections" role="tablist">
+    <button class="tab active" data-tab="searchPanel" role="tab" aria-selected="true" aria-controls="searchPanel"><span class="tab-icon" aria-hidden="true">⌕</span>Search</button>
+    <button class="tab" data-tab="libraryPanel" role="tab" aria-selected="false" aria-controls="libraryPanel"><span class="tab-icon" aria-hidden="true">▤</span>Library <span id="savedCount" class="count">0</span></button>
+    <button class="tab" data-tab="evidencePanel" role="tab" aria-selected="false" aria-controls="evidencePanel"><span class="tab-icon" aria-hidden="true">✓</span>Evidence <span id="evidenceCount" class="count">0</span></button>
+  </nav>
+
+  <section id="searchPanel" class="panel active" role="tabpanel">
+    <div class="section-intro">
+      <span class="eyebrow">DISCOVER</span>
+      <h2>Find research worth reading.</h2>
+      <p>Search academic metadata, check source signals, and save useful papers in one place.</p>
+    </div>
+    <section class="card search-card">
+      <label for="claim">What are you researching?</label>
+      <div class="query-wrap"><span class="query-icon" aria-hidden="true">⌕</span><textarea id="claim" rows="3" placeholder="Enter a topic, claim, paper title, or DOI…" aria-describedby="queryHelp"></textarea></div>
+      <div class="primary-actions">
+        <button id="search" class="primary"><span aria-hidden="true">⌕</span> Find sources</button>
+        <button id="clear" class="text-button">Clear</button>
+      </div>
+      <div id="queryHelp" class="search-foot"><span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span><span>to search</span><span class="foot-divider">·</span><span>Select text on a page and right-click to search it.</span></div>
+    </section>
+
+    <details class="card filters" id="filterDetails">
+      <summary><span class="summary-leading"><span class="filter-icon" aria-hidden="true">☷</span><span><strong>Search settings</strong><small>Adjust year, ranking, access, and citation style</small></span></span><span class="summary-side">Filters <span class="chevron" aria-hidden="true">⌄</span></span></summary>
+      <div class="filter-grid">
+        <label>Published from <input id="fromYear" type="number" min="1800" max="2100" placeholder="Any year" /></label>
+        <label>Results per search <select id="rows"><option>5</option><option selected>10</option><option>20</option></select></label>
+        <label>Sort results <select id="sort"><option value="relevance">Relevance</option><option value="citations">Most cited</option><option value="newest">Newest first</option></select></label>
+        <label>Citation style <select id="style"><option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="chicago">Chicago author-date</option><option value="ieee">IEEE</option></select></label>
+      </div>
+      <div class="checks"><label><input id="oaOnly" type="checkbox" /> Open access only</label><label><input id="articlesOnly" type="checkbox" checked /> Journal articles only</label></div>
+      <details class="saved-presets"><summary>Saved search presets <span class="chevron" aria-hidden="true">⌄</span></summary>
+        <div class="preset-controls"><label for="searchPresetSelect">Your saved searches</label><select id="searchPresetSelect"><option value="">Choose a preset…</option></select>
+          <div class="preset-actions"><button type="button" id="applySearchPreset" class="secondary" disabled>Apply</button><button type="button" id="deleteSearchPreset" class="text-button" disabled>Delete</button></div>
+          <label for="searchPresetName">Save current search as</label><div class="preset-save-row"><input id="searchPresetName" maxlength="60" placeholder="e.g. Thesis — water quality" /><button type="button" id="saveSearchPreset" class="secondary">Save preset</button></div>
+          <p id="searchPresetStatus" class="preset-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+      <p class="hint">CSL formats citations locally when enabled. Check metadata, retraction signals, and your institution’s required style before submitting work.</p>
+    </details>
+
+    <div class="search-results-column">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="searchWelcome" class="welcome-state">
+        <div class="welcome-mark" aria-hidden="true"><span>SC</span><i></i></div>
+        <h3>Your next useful source starts with a question.</h3>
+        <p>Try a topic below, or paste a DOI to look up a specific paper.</p>
+        <div class="example-queries" aria-label="Example searches">
+          <button type="button" class="example-query" data-query="social media and adolescent sleep">Social media & sleep <span>↗</span></button>
+          <button type="button" class="example-query" data-query="microplastics in freshwater ecosystems">Microplastics in freshwater <span>↗</span></button>
+          <button type="button" class="example-query" data-query="Dijkstra algorithm route optimization">Route optimization <span>↗</span></button>
+        </div>
+        <div class="privacy-note"><span class="privacy-dot"></span> Your saved library stays in this browser. Search terms are sent to scholarly metadata providers.</div>
+      </div>
+      <section id="results" aria-label="Search results"></section>
+    </div>
+    <section class="notice"><span class="notice-icon" aria-hidden="true">i</span><p><b>SourceCheck finds candidate sources.</b> It does not automatically decide whether a paper supports your claim. Use Evidence to record your own assessment and the exact passage or location you reviewed.</p></section>
+  </section>
+
+  <section id="libraryPanel" class="panel" role="tabpanel">
+    <div class="section-intro section-intro-row"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Research library</h2><p>Keep sources, folders, tags, and notes together.</p></div><span class="section-symbol" aria-hidden="true">▤</span></div>
+    <div class="card library-tools">
+      <div class="field-heading"><label for="projectFilter">Browse by project</label><span class="local-tag">LOCAL LIBRARY</span></div>
+      <select id="projectFilter"><option value="">All sources</option></select>
+      <div class="library-view-controls"><label for="libraryView">Library layout</label><select id="libraryView"><option value="cards">Detailed cards</option><option value="table">Compact table</option></select>
+        <details class="column-picker"><summary>Choose table columns</summary><div class="column-options">
+          <label><input type="checkbox" data-library-column="title" checked /> Title</label><label><input type="checkbox" data-library-column="authors" checked /> Authors</label><label><input type="checkbox" data-library-column="year" checked /> Year</label><label><input type="checkbox" data-library-column="venue" checked /> Publication</label><label><input type="checkbox" data-library-column="doi" checked /> DOI</label><label><input type="checkbox" data-library-column="project" checked /> Project</label><label><input type="checkbox" data-library-column="tags" /> Tags</label><label><input type="checkbox" data-library-column="notes" /> Notes</label>
+        </div><p class="hint">Column preferences are saved locally.</p></details>
+      </div>
+      <div class="tool-row">
+        <button id="importReferences" class="secondary"><span aria-hidden="true">↑</span> Import</button>
+        <input id="importFile" type="file" accept=".bib,.ris,.txt,.json,application/x-bibtex,application/x-research-info-systems,application/json,text/plain" hidden />
+        <select id="exportFormat" aria-label="Export format"><option value="bib">BibTeX (.bib)</option><option value="ris">RIS (.ris)</option><option value="csv">CSV (.csv)</option><option value="json">Full backup (.json)</option></select>
+        <button id="exportLibrary" class="secondary">Export</button><button id="exportReviewReport" class="primary">Review report ↗</button>
+      </div>
+      <details class="subdetails"><summary><span>Import from pasted text</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+        <label for="importTextFormat">File format</label>
+        <select id="importTextFormat"><option value="bib">BibTeX</option><option value="ris">RIS</option><option value="json">SourceCheck JSON backup</option></select>
+        <textarea id="importText" rows="4" placeholder="Paste one or more BibTeX or RIS records…"></textarea>
+        <button id="importPasted" class="secondary full-width">Import pasted records</button>
+      </details>
+      <details class="subdetails"><summary><span>Manage project folders</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+        <form id="createProjectForm" class="inline-form">
+          <input id="newProjectName" maxlength="80" placeholder="e.g. Thesis literature review" aria-label="New project name" required />
+          <button class="primary" type="submit">Add folder</button>
+        </form>
+        <div id="projectList" class="project-list"></div>
+      </details>
+      <div id="libraryStatus" class="status" role="status" aria-live="polite"></div>
+    </div>
+    <section id="savedResults" aria-label="Saved research sources"></section>
+  </section>
+
+  <section id="evidencePanel" class="panel" role="tabpanel">
+    <div class="section-intro section-intro-row"><div><span class="eyebrow">TRACE YOUR REASONING</span><h2>Evidence explorer</h2><p>Record how each source relates to your claim.</p></div><button id="addEvidenceManually" class="primary compact-primary">+ Add evidence</button></div>
+    <div class="card evidence-tools">
+      <label for="evidenceFilter">Filter evidence</label>
+      <select id="evidenceFilter"><option value="all">All classifications</option><option value="supports">Supports the claim</option><option value="contradicts">Contradicts the claim</option><option value="mixed">Mixed / nuanced</option><option value="insufficient">Insufficient information</option></select>
+      <div id="evidenceStats" class="evidence-stats"></div>
+      <details class="evidence-guidance"><summary>What makes a useful evidence record?</summary><p>Include the passage or a faithful summary, a page or section locator, and a source link. Your classification is a research judgment—not an AI verdict. SourceCheck does not bypass paywalls or retrieve restricted full text.</p></details>
+      <div class="tool-row"><button id="exportEvidenceCsv" class="secondary">Export matrix CSV</button><button id="exportEvidenceJson" class="secondary">Export matrix JSON</button></div>
+    </div>
+    <section id="evidenceList" aria-label="Evidence records"></section>
+  </section>
+
+  <footer class="app-footer"><span>SourceCheck <span class="version-dot"></span> Local-first research tools</span><button type="button" id="footerTour" class="footer-link">How it works</button></footer>
+</main>
+
+<dialog id="onboardingDialog" class="dialog tour-dialog" aria-labelledby="tourTitle">
+  <div class="tour-shell">
+    <div class="tour-topline"><div class="tour-brand"><span class="mini-logo">SC</span><span>QUICK TOUR</span></div><button type="button" id="closeTour" class="iconbtn close-tour" aria-label="Close tour">×</button></div>
+    <div class="tour-progress" aria-label="Tour progress"><span class="tour-step-dot active" data-tour-dot="0"></span><span class="tour-progress-line"></span><span class="tour-step-dot" data-tour-dot="1"></span><span class="tour-progress-line"></span><span class="tour-step-dot" data-tour-dot="2"></span></div>
+    <section class="tour-page active" data-tour-page="0">
+      <div class="tour-art art-search" aria-hidden="true"><span class="art-paper paper-back"></span><span class="art-paper paper-front"><i></i><i></i><i></i></span><span class="art-lens"></span></div>
+      <span class="eyebrow">STEP 1 OF 3 · DISCOVER</span><h2 id="tourTitle">Find research, not just search results.</h2><p>Search by topic, claim, article title, or DOI. Review metadata, open-access links, citation counts, and retraction signals before relying on a source.</p>
+      <div class="tour-tip"><span>TRY THIS</span><p>Start broad, then narrow your search with publication year, ranking, and access filters.</p></div>
+    </section>
+    <section class="tour-page" data-tour-page="1">
+      <div class="tour-art art-library" aria-hidden="true"><span class="art-folder folder-back"></span><span class="art-folder folder-front"><i></i><i></i><i></i></span><span class="art-tag">PROJECT</span></div>
+      <span class="eyebrow">STEP 2 OF 3 · ORGANIZE</span><h2>Build a library you can return to.</h2><p>Save sources from search results. In Library, group them into project folders, add tags and notes, and import or export BibTeX and RIS references.</p>
+      <div class="tour-tip"><span>GOOD TO KNOW</span><p>Your library stays in this browser. Export a full JSON backup before moving to another device.</p></div>
+    </section>
+    <section class="tour-page" data-tour-page="2">
+      <div class="tour-art art-evidence" aria-hidden="true"><span class="art-evidence-line"></span><span class="art-evidence-card card-support"><b>✓</b><i></i><i></i></span><span class="art-evidence-card card-mixed"><b>±</b><i></i><i></i></span><span class="art-evidence-card card-against"><b>↗</b><i></i><i></i></span></div>
+      <span class="eyebrow">STEP 3 OF 3 · ASSESS</span><h2>Keep every conclusion traceable.</h2><p>Use Evidence to record whether a paper supports, contradicts, or gives mixed evidence for a claim. Include a passage and page or section locator where possible.</p>
+      <div class="tour-tip"><span>STAY CRITICAL</span><p>SourceCheck does not decide what a paper proves. You make the assessment and keep the source link beside it.</p></div>
+    </section>
+    <div class="tour-actions"><button type="button" id="skipTour" class="text-button">Skip tour</button><div class="tour-action-right"><button type="button" id="tourBack" class="secondary" disabled>Back</button><button type="button" id="tourNext" class="primary">Next <span aria-hidden="true">→</span></button></div></div>
+  </div>
+</dialog>
+
+<dialog id="evidenceDialog" class="dialog evidence-dialog">
+  <form id="evidenceForm" method="dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">EVIDENCE RECORD</span><h2 id="evidenceDialogTitle">Record evidence</h2><p>Keep a traceable link between your claim and the source passage.</p></div><button type="button" id="closeEvidenceDialog" class="iconbtn" aria-label="Close">×</button></div>
+    <input id="evidenceRecordId" type="hidden" />
+    <label for="evidenceClaim">Claim or research question</label><textarea id="evidenceClaim" rows="2" required placeholder="What question are you evaluating?"></textarea>
+    <label for="evidenceSourceTitle">Source title</label><input id="evidenceSourceTitle" required placeholder="Paper or report title" />
+    <div class="form-grid"><div><label for="evidenceDoi">DOI (optional)</label><input id="evidenceDoi" placeholder="10.xxxx/…" /></div><div><label for="evidenceUrl">Source URL</label><input id="evidenceUrl" type="url" placeholder="https://…" /></div></div>
+    <label for="evidenceClass">Your assessment</label><select id="evidenceClass" required><option value="">Choose a classification…</option><option value="supports">Supports the claim</option><option value="contradicts">Contradicts the claim</option><option value="mixed">Mixed / nuanced</option><option value="insufficient">Insufficient information</option></select>
+    <label for="evidencePassage">Relevant passage or finding</label><textarea id="evidencePassage" rows="4" placeholder="Paste a short relevant passage or write a faithful summary…"></textarea>
+    <div class="form-grid"><div><label for="evidenceLocator">Page / section / table</label><input id="evidenceLocator" placeholder="e.g. p. 8, Table 2" /></div><div><label for="evidenceProject">Project folder</label><select id="evidenceProject"><option value="">No project</option></select></div></div>
+    <label for="evidenceNotes">Your notes (optional)</label><textarea id="evidenceNotes" rows="2" placeholder="Study limitations, sample, context, or why you classified it this way…"></textarea>
+    <div class="dialog-actions"><button id="cancelEvidence" class="secondary" type="button">Cancel</button><button class="primary" type="submit">Save evidence record</button></div>
+  </form>
+</dialog>
+
+<script src="vendor/citeproc.js"></script>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

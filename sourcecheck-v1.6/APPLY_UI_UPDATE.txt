@@ -1,0 +1,21 @@
+SourceCheck v1.6 visual update instructions
+
+1. Back up your current SourceCheck project folder.
+2. Extract this update archive directly over the existing project folder containing package.json and manifest.json. Allow the included files to overwrite the old versions.
+3. This update intentionally excludes node_modules, dist, and vendor/citeproc.js so your working CSL runtime is preserved.
+4. Open Command Prompt in that project folder.
+5. Run: npm install
+6. Run: npm test
+7. Run: npm run check
+8. Run: npm run build:chrome
+9. Open chrome://extensions and reload SourceCheck. If needed, use Load unpacked and choose dist\sourcecheck.
+
+Visual changes in v1.6:
+- Richer indigo, violet, and aqua ambient background lighting.
+- Glass-style dashboard header and refined navigation tabs.
+- More polished search and welcome panels with subtle animated glow.
+- Better source/evidence cards, citation surfaces, and clearer hover feedback.
+- Upgraded Settings page surfaces and layout.
+- Improved dark-theme surfaces, responsive layouts, and reduced-motion support.
+
+This is a visual update; it does not intentionally change search, citation, library, or evidence behavior.

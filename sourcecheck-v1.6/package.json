@@ -1,0 +1,16 @@
+{
+  "name": "sourcecheck-extension",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first academic source discovery, reference management, evidence matrix, and full-page research workspace.",
+  "scripts": {
+    "test": "node tests/test.mjs && node tests/search.test.mjs && node tests/library.test.mjs && node tests/styles.test.mjs && node tests/quality.test.mjs && node tests/backup.test.mjs && node tests/ui.test.mjs",
+    "vendor:csl": "node scripts/vendor-citeproc.mjs",
+    "check": "node --check popup.js && node --check options.js && node --check research-quality.js && node --check secure-backup.js && node --check citation-engine.js && node --check reference-library.js && node --check search.js && node --check citations.js && node --check scripts/build-chrome.mjs && node --check scripts/vendor-citeproc.mjs",
+    "build:chrome": "npm run vendor:csl && node scripts/build-chrome.mjs"
+  },
+  "dependencies": {
+    "citeproc": "^2.4.63"
+  }
+}

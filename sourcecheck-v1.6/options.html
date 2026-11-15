@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SourceCheck settings</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="visual-polish.css">
+  <link rel="stylesheet" href="visual-refresh.css" />
+</head>
+<body>
+  <main class="settings-page">
+    <header class="settings-header">
+      <div class="settings-brand-mark" aria-hidden="true">SC</div>
+      <div><span class="eyebrow">SOURCECHECK WORKSPACE</span><h1>Settings</h1><p>Make SourceCheck fit the way you work.</p></div>
+    </header>
+
+    <section class="settings-card">
+      <div class="card-heading"><span class="card-icon">☷</span><div><h2>Search defaults</h2><p>Choose what SourceCheck uses for each new search.</p></div></div>
+      <div class="grid">
+        <label>Citation style<select id="style"><option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="chicago">Chicago author-date</option><option value="ieee">IEEE</option></select></label>
+        <label>Results per search<select id="rows"><option>5</option><option>10</option><option>20</option></select></label>
+        <label>Sort results<select id="sort"><option value="relevance">Relevance</option><option value="citations">Most cited</option><option value="newest">Newest first</option></select></label>
+        <label>Published from<input id="fromYear" type="number" min="1800" max="2100" placeholder="Any year"></label>
+      </div>
+      <div class="setting-toggles"><label class="check"><input id="oaOnly" type="checkbox"><span><b>Open access only</b><small>Prefer sources with a recorded open-access link.</small></span></label><label class="check"><input id="articlesOnly" type="checkbox"><span><b>Journal articles only</b><small>Exclude books, reports, and other source types from discovery.</small></span></label></div>
+      <div class="card-footer"><button id="save" class="primary">Save settings</button><span id="savedMsg" role="status" aria-live="polite"></span></div>
+    </section>
+
+
+    <section class="settings-card">
+      <div class="card-heading"><span class="card-icon violet">✦</span><div><h2>Appearance & productivity</h2><p>Choose a comfortable theme and quicker workflows.</p></div></div>
+      <div class="grid"><label>Color theme<select id="theme"><option value="light">Light · clean</option><option value="dark">Dark · low glare</option><option value="system">Follow system</option></select></label></div>
+      <div class="setting-toggles one-column"><label class="check"><input id="syncPreferences" type="checkbox"><span><b>Sync preferences across Chrome profiles</b><small>Optional. Syncs appearance, search defaults, and saved search presets using Chrome Sync. Saved papers, project notes, and evidence remain local.</small></span></label></div>
+      <div class="settings-tip"><span class="tip-dot"></span><span><b>Keyboard shortcuts:</b> Ctrl/⌘ + Enter searches; Alt + 1/2/3 switches Search, Library, and Evidence; / focuses the search box outside text fields.</span></div>
+    </section>
+
+    <section class="settings-card">
+      <div class="card-heading"><span class="card-icon green">⌑</span><div><h2>Encrypted portable backup</h2><p>Move your research data without uploading it to a SourceCheck server.</p></div></div>
+      <p>Encrypted backups use AES-256-GCM with a passphrase-derived key. Your passphrase is not saved or sent anywhere. If you forget it, the backup cannot be recovered.</p>
+      <label class="backup-passphrase" for="backupPassphrase">Backup passphrase <input id="backupPassphrase" type="password" minlength="10" autocomplete="new-password" placeholder="At least 10 characters"></label>
+      <div class="tool-row backup-actions"><button type="button" id="exportEncryptedBackup" class="primary">Export encrypted backup</button><button type="button" id="importEncryptedBackup" class="secondary">Restore encrypted backup</button><input id="encryptedBackupFile" type="file" accept=".sourcecheck,.json,application/json" hidden></div>
+      <p id="backupStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="settings-card">
+      <div class="card-heading"><span class="card-icon green">⌂</span><div><h2>Privacy & local data</h2><p>Your library is kept on this browser.</p></div></div>
+      <p>SourceCheck stores settings, saved sources, projects, tags, personal notes, evidence records, saved search presets, and a short-lived search cache in Chrome local storage. Search text is sent to OpenAlex; if OpenAlex is unavailable or returns no matches, SourceCheck may also send the query to Crossref. Crossref is not used for open-access-only searches. Optional Chrome Sync stores only preferences and saved search presets in your Chrome profile sync storage; source libraries, notes, and evidence are not included. Encrypted backups are created and decrypted in this browser and are not uploaded to a SourceCheck server.</p>
+      <div class="warning-note"><b>Before deleting data</b><span>This permanently clears SourceCheck data stored in this browser. Export a full JSON backup first if you want to keep your library.</span></div>
+      <button id="clearData" class="danger">Delete all SourceCheck local data</button>
+    </section>
+
+    <section class="settings-card">
+      <div class="card-heading"><span class="card-icon violet">✳</span><div><h2>Citation engine</h2><p>What the citation processor does—and what it does not do.</p></div></div>
+      <p>Citations are generated locally. When the bundled citeproc-js runtime is present, SourceCheck applies the selected CSL style file. If it is unavailable, SourceCheck falls back to metadata-aware draft formatting. Always check source metadata and your institution’s requirements before submitting work.</p>
+      <div class="settings-tip"><span class="tip-dot"></span><span><b>Good research practice:</b> a correctly formatted citation does not verify that a paper supports your claim. Review the original source and record the passage in Evidence.</span></div>
+    </section>
+
+    <footer class="settings-footer"><span>SourceCheck · Local-first academic research tools</span><span>Version 1.6.0</span></footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
