@@ -18,7 +18,9 @@ Find papers through [OpenAlex](https://openalex.org/) and [Crossref](https://www
 
 ## From a search to a piece of evidence
 
-1. In **Search**, enter a topic or DOI and select **Find sources**.
+![SourceCheck’s full research workspace with the example topic “Campus route planning” in Search and tabs for Library and Evidence](docs/workspace.png)
+
+1. In **Search**, try `Campus route planning` or paste a DOI. Select **Find sources** or press `Ctrl+Enter`.
 2. Expand **Source reliability & citation QA** on a result. Check the metadata provider, missing fields and retraction signals. For records with a DOI, use **Verify DOI via Crossref** to compare the title and year.
 3. Choose **Save**, then open **Library** to organize the reference. Select **Record evidence** to attach a claim, a passage and its location in the paper.
 4. Open **Evidence** to review your entries. Export the matrix as CSV or JSON, or create an HTML literature review.
@@ -38,6 +40,12 @@ npm run check
 ```
 
 The build copies the installed `citeproc` runtime into `vendor/citeproc.js`, assembles `dist/sourcecheck/` and creates `dist/sourcecheck-v1.6-chrome-upload.zip`. Load the unpacked directory for local testing. In **Source reliability & citation QA**, check **CSL formatting** to see which formatter is active.
+
+### If you still see the draft formatter
+
+Check which folder you loaded. The built extension lives in `dist/sourcecheck/`, one level below `dist/`. After rebuilding, click **Reload** on the extension card in your browser's extensions page and reopen the workspace.
+
+Loading a different folder can create a separate extension with its own storage. Export a JSON backup from the original installation before switching. Check the restored library before removing the old installation.
 
 ## Data and privacy
 
